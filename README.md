@@ -15,6 +15,8 @@ Static multi-page site (HTML/CSS/JS) with a PHP enquiry handler, built for Hosti
 ## Deploy
 Upload everything in `website/` to `public_html`, **except** `_src/`, `build.ps1`, `serve.ps1` and this README (they are also blocked by `.htaccess` if uploaded).
 
+**Live preview:** https://digiyou-mu.github.io/sairahuli-infra/ (repo `digiyou-mu/sairahuli-infra`). Every push to `main` redeploys it via `.github/workflows/pages.yml`, which publishes the same files as above. GitHub Pages does not run PHP, so on the preview the enquiry form falls back to WhatsApp.
+
 ## Forms
 `send-enquiry.php` validates each lead, emails it to `support@sairahuliinfrapvtltd.com` and appends it to `_leads/enquiries.csv` (web access denied). If the request fails, the browser opens WhatsApp with the enquiry pre-filled so no lead is lost.
 - Make sure the `no-reply@sairahuliinfrapvtltd.com` sender exists (or change `FROM_EMAIL`) so mail isn't rejected.
