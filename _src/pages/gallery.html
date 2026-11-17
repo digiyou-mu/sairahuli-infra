@@ -1,0 +1,50 @@
+<!-- title: Gallery | Site Photos, Renders & Plans | Sai Rahuli Infra -->
+<!-- description: Photos of Orchids Emerald, Orchids Gardenia, Orchids Elite and Aura: entrance gates, roads, clubhouses, parks, villa renders and layout plans. -->
+<!-- bodyclass: page-gallery -->
+<!-- nav: gallery -->
+<!-- og: assets/img/aerial-play-courts.jpg -->
+  <main id="main">
+    <section class="pintro lines">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a>{{i:chev-r}}<span aria-current="page">Gallery</span></nav>
+        <div class="sec-head sec-head--row" style="margin-bottom:0">
+          <div>
+            <span class="eyebrow">Gallery</span>
+            <h1 class="h1" data-split>See it before <em>you visit.</em></h1>
+          </div>
+          <p class="lead" data-reveal>Infrastructure on site today, architectural renders and approved layout plans. Tap any image to view it full size.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--cream" style="padding-top:0">
+      <div class="container">
+        <div class="filters filters--inline" data-filter-group="#gallery" role="group" aria-label="Filter gallery">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="emerald" aria-pressed="false">Orchids Emerald</button>
+          <button type="button" data-filter="gardenia" aria-pressed="false">Orchids Gardenia</button>
+          <button type="button" data-filter="elite" aria-pressed="false">Orchids Elite</button>
+          <button type="button" data-filter="aura" aria-pressed="false">Aura</button>
+          <button type="button" data-filter="site" aria-pressed="false">On site</button>
+          <button type="button" data-filter="renders" aria-pressed="false">Renders</button>
+          <button type="button" data-filter="plans" aria-pressed="false">Plans</button>
+        </div>
+        <div class="gallery-grid" id="gallery">
+<!-- include:gallery-items -->
+        </div>
+      </div>
+    </section>
+
+    <section class="sec sec--cream" style="padding-top:0">
+      <div class="container">
+        <div class="ctaband" data-reveal>
+          <div class="ctaband__bg"><img src="assets/img/elite/avenue-plantation.jpg" alt="" loading="lazy"></div>
+          <div>
+            <h2 class="h2">Photos only go <em>so far.</em></h2>
+            <p>Walk the avenues, see the clubhouse and pick your plot with our team on a guided site visit.</p>
+          </div>
+          <div class="btn-row"><a href="contact.html#enquire" class="btn btn--light">Book a site visit <span class="btn__icon">{{i:arrow}}</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>

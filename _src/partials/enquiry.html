@@ -1,0 +1,52 @@
+    <section class="sec sec--{{bg}}" id="enquire">
+      <div class="container">
+        <div class="enquire" data-reveal>
+          <div class="enquire__copy on-dark">
+            <span class="eyebrow">Book a site visit</span>
+            <h2 class="h2">{{title}}</h2>
+            <p>{{text}}</p>
+            <ul class="checks">
+              <li>Guided site visits to every project</li>
+              <li>80% bank loan support at Orchids Emerald</li>
+              <li>Brochures, layout plans and pricing on request</li>
+            </ul>
+            <div class="enquire__contact">
+              <a href="tel:+919030055509"><span>{{i:phone}}</span> +91 90300 55509</a>
+              <a href="#" data-wa="{{wa}}"><span>{{i:wa}}</span> Chat on WhatsApp</a>
+            </div>
+          </div>
+          <div class="enquire__form">
+            <form class="form" action="send-enquiry.php" method="post" data-enquiry data-project="{{project}}" novalidate>
+              <p class="form__title">Request a call back</p>
+              <div class="form__row">
+                <div class="field"><input id="{{id}}-name" name="name" type="text" autocomplete="name" placeholder=" " required><label for="{{id}}-name">Full name</label></div>
+                <div class="field"><input id="{{id}}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><label for="{{id}}-phone">Mobile number</label></div>
+              </div>
+              <div class="field"><input id="{{id}}-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="{{id}}-email">Email (optional)</label></div>
+              <div class="field">
+                <select id="{{id}}-project" name="project" required>
+                  <option value="" disabled selected></option>
+                  <option>Orchids Emerald</option>
+                  <option>Orchids Gardenia</option>
+                  <option>Orchids Elite</option>
+                  <option>Aura</option>
+                  <option>Apartments</option>
+                  <option>Not sure yet</option>
+                </select>
+                <label for="{{id}}-project">I'm interested in</label>
+              </div>
+              <div class="field"><textarea id="{{id}}-msg" name="message" placeholder=" " rows="3"></textarea><label for="{{id}}-msg">Plot, villa or apartment? Preferred visit date? (optional)</label></div>
+              <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+              <button class="btn btn--primary" type="submit">Request a call back</button>
+              <p class="form__note">We'll call you within one working day. Your details are never shared.</p>
+              <div class="form__success" role="status">
+                {{i:check-c}}
+                <h3>Thank you. We'll be in touch.</h3>
+                <p>Our team will call you shortly to plan your visit. For a faster reply, message us on WhatsApp.</p>
+                <a href="#" data-wa class="btn btn--line btn--sm btn--wa">{{i:wa}} Open WhatsApp</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
