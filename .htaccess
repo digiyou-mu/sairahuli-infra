@@ -7,11 +7,23 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
-# Clean URLs: /projects serves projects.html; old .html links redirect permanently
-RewriteCond %{THE_REQUEST} s/+index.html[s?] [NC]
-RewriteRule ^ / [R=301,L]
-RewriteCond %{THE_REQUEST} s/+([^.?s]+).html[s?] [NC]
-RewriteRule ^ /%1 [R=301,L,NE]
+# Renamed and retired pages (301 keeps their search ranking)
+RewriteRule ^services(\.html)?/?$ /constructions.html [R=301,L,NC]
+RewriteRule ^why-choose-us(\.html)?/?$ /about.html [R=301,L,NC]
+RewriteRule ^location(\.html)?/?$ /projects.html [R=301,L,NC]
+
+# Addresses from the previous WordPress site
+RewriteRule ^plots/?$ /open-plots.html [R=301,L,NC]
+RewriteRule ^villas/?$ /apartments.html [R=301,L,NC]
+RewriteRule ^emerald(-2)?/?$ /orchids-emerald.html [R=301,L,NC]
+RewriteRule ^gardenia(-2)?/?$ /orchids-gardenia.html [R=301,L,NC]
+RewriteRule ^elite(-2)?/?$ /orchids-elite.html [R=301,L,NC]
+RewriteRule ^about-us/?$ /about.html [R=301,L,NC]
+RewriteRule ^(contact-us|quick-enquiry)/?$ /contact.html [R=301,L,NC]
+RewriteRule ^(amenities-2|our-agents)/?$ /projects.html [R=301,L,NC]
+RewriteRule ^(shop|cart|checkout|my-account|wishlist|yith-compare|elementor-hf)(/.*)?$ / [R=301,L,NC]
+
+# Extensionless URLs also work: /projects serves projects.html
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]

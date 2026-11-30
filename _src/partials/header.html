@@ -6,21 +6,28 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a class="nav__link" href="projects.html" data-nav="projects">Projects</a>
         <div class="nav__item" data-dropdown>
-          <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega" data-nav="communities">Communities <span class="nav__caret">{{i:chev}}</span></button>
+          <a class="nav__link" href="projects.html" data-nav="projects" aria-haspopup="true" aria-expanded="false" aria-controls="mega">Projects <span class="nav__caret">{{i:chev}}</span></a>
           <div class="mega" id="mega">
-            <a class="mega__card" href="orchids-emerald.html"><figure><img src="assets/img/orchids-emerald-villa.jpg" alt="" loading="lazy"></figure><b>Orchids Emerald</b><span>Plots &amp; villas · Opp. Tirupati Airport</span></a>
-            <a class="mega__card" href="orchids-gardenia.html"><figure><img src="assets/img/gardenia/clubhouse-retreat.jpg" alt="" loading="lazy"></figure><b>Orchids Gardenia</b><span>Villas · 150-acre gated community</span></a>
-            <a class="mega__card" href="orchids-elite.html"><figure><img src="assets/img/elite/avenue-plantation.jpg" alt="" loading="lazy"></figure><b>Orchids Elite</b><span>Premium plots · Krishnapuram</span></a>
-            <a class="mega__card" href="aura.html"><figure><img src="assets/img/aura/aerial.jpg" alt="" loading="lazy"></figure><b>Aura</b><span>Plots &amp; villas · Anjimedu</span></a>
-            <div class="mega__foot"><span class="muted">Approved residential communities around Tirupati</span><a href="projects.html">All properties →</a></div>
+            <div class="mega__col">
+              <span class="mega__label">Browse by type</span>
+              <a class="mega__type" href="upcoming-projects.html"><span>{{i:sparkle}}</span><div><b>Upcoming &amp; new projects</b><small>New launches and phases near the airport</small></div></a>
+              <a class="mega__type" href="apartments.html"><span>{{i:home}}</span><div><b>2 &amp; 3 BHK homes</b><small>Houses, duplex villas and apartments</small></div></a>
+              <a class="mega__type" href="open-plots.html"><span>{{i:grid}}</span><div><b>Open plots &amp; lands</b><small>TUDA approved residential plots</small></div></a>
+              <a class="mega__type" href="projects.html"><span>{{i:building}}</span><div><b>All projects</b><small>Every development in one place</small></div></a>
+            </div>
+            <div class="mega__col">
+              <span class="mega__label">Our developments</span>
+              <a class="mega__proj" href="orchids-emerald.html"><img src="assets/img/orchids-emerald-villa.jpg" alt="" loading="lazy" width="64" height="48"><div><b>Orchids Emerald</b><small>Opp. Tirupati Airport, Renigunta</small></div></a>
+              <a class="mega__proj" href="orchids-bloom.html"><img src="assets/img/bloom/entrance-render.jpg" alt="" loading="lazy" width="64" height="48"><div><b>Orchids Bloom</b><small>New · Anjimedu, Tirupati</small></div></a>
+              <a class="mega__proj" href="orchids-gardenia.html"><img src="assets/img/gardenia/clubhouse-retreat.jpg" alt="" loading="lazy" width="64" height="48"><div><b>Orchids Gardenia</b><small>16.5 acres · R. Mallavaram</small></div></a>
+              <a class="mega__proj" href="orchids-elite.html"><img src="assets/img/elite/avenue-plantation.jpg" alt="" loading="lazy" width="64" height="48"><div><b>Orchids Elite</b><small>Premium plots · Krishnapuram</small></div></a>
+              <a class="mega__proj" href="aura.html"><img src="assets/img/aura/aerial.jpg" alt="" loading="lazy" width="64" height="48"><div><b>Aura by Subhaprada</b><small>12.5 acres · Dixon Road</small></div></a>
+            </div>
           </div>
         </div>
-        <a class="nav__link" href="services.html" data-nav="services">Services</a>
+        <a class="nav__link" href="constructions.html" data-nav="constructions">Constructions</a>
         <a class="nav__link" href="about.html" data-nav="about">About</a>
-        <a class="nav__link" href="why-choose-us.html" data-nav="why">Why SRI</a>
-        <a class="nav__link" href="location.html" data-nav="location">Location</a>
         <a class="nav__link" href="gallery.html" data-nav="gallery">Gallery</a>
         <a class="nav__link" href="contact.html" data-nav="contact">Contact</a>
       </nav>
@@ -36,26 +43,28 @@
   <div class="mmenu" id="mmenu" aria-hidden="true">
     <nav aria-label="Mobile">
       <a href="./">Home</a>
-      <a href="projects.html" data-nav="projects">Projects &amp; properties</a>
       <details>
-        <summary>Communities {{i:chev}}</summary>
+        <summary>Projects {{i:chev}}</summary>
         <div>
+          <a class="mmenu__type" href="projects.html">All projects</a>
+          <a class="mmenu__type" href="upcoming-projects.html">Upcoming &amp; new projects</a>
+          <a class="mmenu__type" href="apartments.html">2 &amp; 3 BHK homes</a>
+          <a class="mmenu__type" href="open-plots.html">Open plots &amp; lands</a>
           <a href="orchids-emerald.html"><img src="assets/img/orchids-emerald-villa.jpg" alt="" loading="lazy">Orchids Emerald</a>
+          <a href="orchids-bloom.html"><img src="assets/img/bloom/entrance-render.jpg" alt="" loading="lazy">Orchids Bloom</a>
           <a href="orchids-gardenia.html"><img src="assets/img/gardenia/clubhouse-retreat.jpg" alt="" loading="lazy">Orchids Gardenia</a>
           <a href="orchids-elite.html"><img src="assets/img/elite/avenue-plantation.jpg" alt="" loading="lazy">Orchids Elite</a>
           <a href="aura.html"><img src="assets/img/aura/aerial.jpg" alt="" loading="lazy">Aura</a>
         </div>
       </details>
-      <a href="services.html" data-nav="services">Services</a>
+      <a href="constructions.html" data-nav="constructions">Constructions</a>
       <a href="about.html" data-nav="about">About us</a>
-      <a href="why-choose-us.html" data-nav="why">Why choose us</a>
-      <a href="location.html" data-nav="location">Location</a>
       <a href="gallery.html" data-nav="gallery">Gallery</a>
       <a href="contact.html" data-nav="contact">Contact</a>
     </nav>
     <div class="mmenu__foot">
       <a href="contact.html#enquire" class="btn btn--primary">Book a site visit</a>
-      <a href="tel:+919030055509"><b>+91 90300 55509</b></a>
+      <a class="mmenu__tel" href="tel:+919030055509"><b>+91 90300 55509</b></a>
       <span>23-2-187/B, TTD Plots, Opp. Vaikuntapuram Park, MR Palli, Tirupati – 517502</span>
     </div>
   </div>

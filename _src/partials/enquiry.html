@@ -25,17 +25,11 @@
               <div class="field"><input id="{{id}}-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="{{id}}-email">Email (optional)</label></div>
               <div class="field">
                 <select id="{{id}}-project" name="project" required>
-                  <option value="" disabled selected></option>
-                  <option>Orchids Emerald</option>
-                  <option>Orchids Gardenia</option>
-                  <option>Orchids Elite</option>
-                  <option>Aura</option>
-                  <option>Apartments</option>
-                  <option>Not sure yet</option>
+                  <!-- include:project-options -->
                 </select>
                 <label for="{{id}}-project">I'm interested in</label>
               </div>
-              <div class="field"><textarea id="{{id}}-msg" name="message" placeholder=" " rows="3"></textarea><label for="{{id}}-msg">Plot, villa or apartment? Preferred visit date? (optional)</label></div>
+              <div class="field"><textarea id="{{id}}-msg" name="message" placeholder=" " rows="3"></textarea><label for="{{id}}-msg">Plot, home or construction? Preferred visit date? (optional)</label></div>
               <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
               <button class="btn btn--primary" type="submit">Request a call back</button>
               <p class="form__note">We'll call you within one working day. Your details are never shared.</p>

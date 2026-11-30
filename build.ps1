@@ -5,7 +5,7 @@
 #   <!-- title: ... -->        page <title>
 #   <!-- description: ... -->  meta description
 #   <!-- bodyclass: ... -->    classes on <body> (add "has-dark-hero" for pages that open on a dark image)
-#   <!-- nav: ... -->          header item to mark as current (projects, services, about, why, location, gallery, contact)
+#   <!-- nav: ... -->          header item to mark as current (projects, constructions, about, gallery, contact)
 #   <!-- og: ... -->           optional share image path
 #
 # Shortcodes expanded everywhere:
@@ -65,6 +65,22 @@ Get-ChildItem "$root\_src\pages\*.html" | ForEach-Object {
 
   $page = $h + $hd + "`n" + $src.Trim() + "`n" + $footer
   $page = Expand-Icons (Expand-Includes $page)
+  # BreadcrumbList structured data from the visible breadcrumb, unless the page already has one
+  $cm = [regex]::Match($page, '<nav class="crumbs"[^>]*>(.*?)</nav>', 'Singleline')
+  if ($cm.Success -and $page -notmatch 'BreadcrumbList') {
+    $items = @(); $pos = 1
+    foreach ($m in [regex]::Matches($cm.Groups[1].Value, '<a href="([^"]*)">(.*?)</a>|<span aria-current="page">(.*?)</span>')) {
+      if ($m.Groups[1].Success) {
+        $href = $m.Groups[1].Value; $label = $m.Groups[2].Value
+        $url = if ($href -eq './') { $site } else { $site + $href }
+      } else { $label = $m.Groups[3].Value; $url = $site + $path }
+      $label = [System.Net.WebUtility]::HtmlDecode(($label -replace '<[^>]+>', '')).Trim()
+      $items += '{"@type":"ListItem","position":' + $pos + ',"name":' + (ConvertTo-Json $label) + ',"item":"' + $url + '"}'
+      $pos++
+    }
+    $ld = "    <script type=""application/ld+json"">{""@context"":""https://schema.org"",""@type"":""BreadcrumbList"",""itemListElement"":[" + ($items -join ',') + "]}</script>`n  </main>"
+    $page = ([regex]'\s*</main>').Replace($page, "`n" + $ld, 1)
+  }
   # 404 can be served from any depth, so anchor its relative URLs to the site root
   if ($name -eq '404.html') { $page = $page.Replace('<head>', "<head>`n  <base href=""/"">").Replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"') }
   [IO.File]::WriteAllText("$root\$name", $page, $utf8)

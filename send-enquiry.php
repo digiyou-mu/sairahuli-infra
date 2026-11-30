@@ -44,7 +44,7 @@ $message = trim(mb_substr((string)($_POST['message'] ?? ''), 0, 1000));
 $page    = $clean('page', 120);
 
 $digits = preg_replace('/^(\+?91|0)/', '', $phone);
-$allowedProjects = ['Orchids Emerald', 'Orchids Gardenia', 'Orchids Elite', 'Aura', 'Not sure yet'];
+$allowedProjects = ['Orchids Emerald', 'Orchids Emerald 2.0', 'Orchids Bloom', 'Orchids Gardenia', 'Orchids Elite', 'Aura', '2 & 3 BHK homes', 'Apartments', 'Open plots', 'Construction', 'Not sure yet'];
 
 if (mb_strlen($name) < 2)                          respond(false, 'Please enter your name.', 422);
 if (!preg_match('/^[6-9]\d{9}$/', $digits))        respond(false, 'Please enter a valid 10-digit mobile number.', 422);

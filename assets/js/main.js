@@ -64,12 +64,17 @@
 
   // Communities dropdown: hover on desktop, click / keyboard everywhere
   $$('[data-dropdown]').forEach(item => {
-    const btn = $('button', item);
+    const btn = $('.nav__link', item);
     let t;
+    const canHover = window.matchMedia('(hover: hover)').matches;
     const open = (v) => { item.classList.toggle('is-open', v); btn.setAttribute('aria-expanded', String(v)); };
     item.addEventListener('mouseenter', () => { clearTimeout(t); open(true); });
-    item.addEventListener('mouseleave', () => { t = setTimeout(() => open(false), 140); });
-    btn.addEventListener('click', () => open(!item.classList.contains('is-open')));
+    item.addEventListener('mouseleave', () => { t = setTimeout(() => open(false), 160); });
+    // Touch screens: first tap opens the menu, second tap follows the Projects link
+    btn.addEventListener('click', (e) => {
+      if (btn.tagName === 'BUTTON' || (!canHover && !item.classList.contains('is-open'))) { e.preventDefault(); open(!item.classList.contains('is-open')); }
+    });
+    btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown') { e.preventDefault(); open(true); const f = $('.mega a', item); f && f.focus(); } });
     item.addEventListener('keydown', e => { if (e.key === 'Escape') { open(false); btn.focus(); } });
     item.addEventListener('focusout', e => { if (!item.contains(e.relatedTarget)) open(false); });
     document.addEventListener('click', e => { if (!item.contains(e.target)) open(false); });
@@ -357,11 +362,19 @@
       } catch (_) { ok = false; }
       form.classList.remove('is-busy');
       if (!ok) {
-        // Fallback: hand the enquiry to WhatsApp so the lead is never lost
+        // Fallback: hand the enquiry to WhatsApp so the lead is never lost.
+        // Shown as a button (pop-ups opened after a network wait are blocked on most phones).
         const msg = `Hello SRI Pvt. Ltd., I'd like to enquire.\nName: ${data.get('name')}\nPhone: ${data.get('phone')}` +
           (data.get('project') ? `\nProject: ${data.get('project')}` : '') +
           (data.get('message') ? `\nMessage: ${data.get('message')}` : '');
-        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+        const s = form.querySelector('.form__success');
+        if (s) {
+          s.classList.add('is-fallback');
+          const h = s.querySelector('h3'), p = s.querySelector('p'), a = s.querySelector('a');
+          if (h) h.textContent = 'One last step: send it on WhatsApp.';
+          if (p) p.textContent = "We couldn't send your enquiry from this page. Tap below and your details will be ready to send to our team on WhatsApp, or call +91 90300 55509.";
+          if (a) { a.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`; a.lastChild.textContent = ' Send on WhatsApp'; }
+        }
       }
       form.classList.add('is-sent');
       const s = form.querySelector('.form__success'); if (s) { s.setAttribute('tabindex', '-1'); s.focus(); }
