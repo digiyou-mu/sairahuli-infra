@@ -11,6 +11,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 RewriteRule ^services(\.html)?/?$ /constructions.html [R=301,L,NC]
 RewriteRule ^why-choose-us(\.html)?/?$ /about.html [R=301,L,NC]
 RewriteRule ^location(\.html)?/?$ /projects.html [R=301,L,NC]
+RewriteRule ^orchids-bloom(\.html)?/?$ /projects.html [R=301,L,NC]
 
 # Addresses from the previous WordPress site
 RewriteRule ^plots/?$ /open-plots.html [R=301,L,NC]
