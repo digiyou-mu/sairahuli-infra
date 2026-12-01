@@ -119,6 +119,17 @@
   if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(ready);
   else ready();
 
+  // Background video: small file on phones, skipped for reduced motion or data saver (poster stays)
+  const heroVideo = $('.hero__video');
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (heroVideo && !reduceMotion && !saveData) {
+    heroVideo.src = window.matchMedia('(max-width: 767px)').matches ? heroVideo.dataset.srcSm : heroVideo.dataset.srcLg;
+    heroVideo.addEventListener('playing', () => heroVideo.classList.add('is-playing'), { once: true });
+    const tryPlay = () => { const p = heroVideo.play(); if (p && p.catch) p.catch(() => {}); };
+    tryPlay();
+    document.addEventListener('visibilitychange', () => { if (document.hidden) heroVideo.pause(); else tryPlay(); });
+  }
+
   const slides = $$('.hero__slide');
   if (slides.length > 1 && !reduceMotion) {
     let i = 0;
