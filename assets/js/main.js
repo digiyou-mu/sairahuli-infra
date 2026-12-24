@@ -327,6 +327,7 @@
 
   /* ---------- Enquiry forms ---------- */
   const presetProject = new URLSearchParams(location.search).get('project');
+  const formsShownAt = Date.now();
   $$('form[data-enquiry]').forEach(form => {
     const sel = form.querySelector('select[name="project"]');
     const preset = presetProject || form.dataset.project;
@@ -334,9 +335,11 @@
 
     const rules = {
       name: v => v.trim().length >= 2 || 'Please enter your name.',
-      phone: v => /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, '').replace(/^(\+?91|0)/, '')) || 'Enter a valid 10-digit mobile number.',
+      phone: v => { let d = v.replace(/\D/g, ''); if (d.length === 12 && d.startsWith('91')) d = d.slice(2); else if (d.length === 11 && d[0] === '0') d = d.slice(1); return /^[6-9]\d{9}$/.test(d) || 'Enter a valid 10-digit mobile number.'; },
       email: v => !v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter a valid email address.',
-      project: v => !!v || 'Please choose a project.'
+      project: v => !!v || 'Please choose a project.',
+      location: v => v.trim().length >= 2 || 'Please enter the project location.',
+      ctype: v => !!v || 'Please choose the type of construction.'
     };
     const check = (input) => {
       const rule = rules[input.name]; if (!rule) return true;
@@ -364,19 +367,31 @@
       const data = new FormData(form);
       if (data.get('website')) return; // honeypot
       data.append('page', location.pathname);
+      data.append('ft', String(Date.now() - formsShownAt));
+      const src = visitSource();
+      Object.keys(src).forEach(k => data.append(k, src[k]));
       form.classList.add('is-busy');
-      let ok = false;
+      let ok = false, json = {};
       try {
         const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-        const json = await res.json().catch(() => ({}));
+        json = await res.json().catch(() => ({}));
         ok = res.ok && json.ok === true;
       } catch (_) { ok = false; }
       form.classList.remove('is-busy');
+      if (ok) {
+        track('lead', data.get('ctype') ? 'Construction: ' + data.get('ctype') : (data.get('project') || ''));
+        try { sessionStorage.setItem('sri_ty_name', String(data.get('name') || '').trim().split(/\s+/)[0].slice(0, 30)); } catch (_) {}
+        // Give the tracking beacon a moment, then show the Thank You page
+        setTimeout(() => { location.href = json.redirect || 'thank-you.html'; }, 150);
+        return;
+      }
       if (!ok) {
         // Fallback: hand the enquiry to WhatsApp so the lead is never lost.
         // Shown as a button (pop-ups opened after a network wait are blocked on most phones).
         const msg = `Hello SRI Pvt. Ltd., I'd like to enquire.\nName: ${data.get('name')}\nPhone: ${data.get('phone')}` +
           (data.get('project') ? `\nProject: ${data.get('project')}` : '') +
+          (data.get('ctype') ? `\nConstruction: ${data.get('ctype')}` : '') +
+          (data.get('location') ? `\nLocation: ${data.get('location')}` : '') +
           (data.get('message') ? `\nMessage: ${data.get('message')}` : '');
         const s = form.querySelector('.form__success');
         if (s) {
@@ -400,4 +415,88 @@
   });
 
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Thank You page: greet by first name (kept in this tab only) ---------- */
+  const tyName = $('[data-ty-name]');
+  if (tyName) {
+    let n = ''; try { n = sessionStorage.getItem('sri_ty_name') || ''; } catch (_) {}
+    if (n) tyName.textContent = ', ' + n;
+  }
+
+  /* ---------- Analytics: first-party beacons + optional Google Analytics 4 ---------- */
+  // Remember where this visit came from (UTM tags or referring site) for lead records.
+  function visitSource() {
+    let v = {};
+    try { v = JSON.parse(sessionStorage.getItem('sri_src') || '{}'); } catch (_) {}
+    return v;
+  }
+  (() => {
+    try {
+      const q = new URLSearchParams(location.search), v = {};
+      const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
+      const tagged = keys.some(k => q.get(k));
+      // Keep the first source of the visit, unless this page view comes from a new ad or campaign link
+      if (sessionStorage.getItem('sri_src') && !tagged) return;
+      keys.forEach(k => { if (q.get(k)) v[k] = q.get(k).slice(0, 150); });
+      if (!v.utm_source && (v.gclid || v.gbraid || v.wbraid)) { v.utm_source = 'google'; v.utm_medium = 'cpc'; }
+      if (document.referrer && !document.referrer.startsWith(location.origin)) v.ref = document.referrer.slice(0, 200);
+      v.landing = (location.pathname + location.search).slice(0, 200);
+      if (tagged || v.ref) {
+        // Remember an ad / campaign / referral visit for 30 days (last non-direct visit, as Google Analytics does)
+        try { localStorage.setItem('sri_src_last', JSON.stringify({ ...v, t: Date.now() })); } catch (_) {}
+      } else {
+        // A direct return visit: credit the earlier ad or campaign if it was within 30 days
+        try {
+          const last = JSON.parse(localStorage.getItem('sri_src_last') || 'null');
+          if (last && Date.now() - last.t < 30 * 864e5) { delete last.t; Object.assign(v, last); }
+        } catch (_) {}
+      }
+      sessionStorage.setItem('sri_src', JSON.stringify(v));
+    } catch (_) {}
+  })();
+
+  const cfg = window.SRI_CFG || {};
+  const trackUrl = new URL('api/track.php', document.baseURI).href;
+  const canTrack = /^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) && navigator.doNotTrack !== '1';
+  function track(type, label) {
+    if (window.gtag) {
+      const map = { pageview: null, lead: 'generate_lead', form_start: 'form_start', click: 'cta_click' };
+      if (map[type]) window.gtag('event', map[type], { event_label: label || '', page_path: location.pathname });
+    }
+    if (!canTrack) return;
+    const src = visitSource();
+    const body = JSON.stringify({ t: type, p: location.pathname, l: label || '', r: type === 'pageview' ? (src.ref || document.referrer) : '', u: src.utm_source || '', w: window.innerWidth });
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(trackUrl, new Blob([body], { type: 'text/plain' })))) {
+        fetch(trackUrl, { method: 'POST', body, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+  if (cfg.ga4 && /^G-[A-Z0-9]+$/.test(cfg.ga4)) {
+    const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + cfg.ga4;
+    document.head.appendChild(g);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date()); window.gtag('config', cfg.ga4);
+  }
+  track('pageview');
+
+  // Button and link clicks that matter: calls, WhatsApp, enquiries, directions, brochures
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a, button'); if (!a) return;
+    const href = a.getAttribute('href') || '', text = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 60);
+    let kind = '';
+    if (href.startsWith('tel:')) kind = 'Call';
+    else if (a.hasAttribute('data-wa') || /wa\.me|whatsapp/i.test(href)) kind = /brochure/i.test(href + text) ? 'Brochure' : 'WhatsApp';
+    else if (href.startsWith('mailto:')) kind = 'Email';
+    else if (/maps\.google|goo\.gl\/maps|maps\.app/i.test(href)) kind = 'Directions';
+    else if (/#enquire|#quote|contact\.html/.test(href) || /enquire|site visit|book|quote/i.test(text)) kind = 'Enquire';
+    else if (a.matches('.btn, [data-track]')) kind = 'Button';
+    if (kind) track('click', kind + (text ? ': ' + text : ''));
+  }, { capture: true, passive: true });
+
+  // First interaction with any enquiry form (for form conversion rate)
+  $$('form[data-enquiry]').forEach(form => {
+    form.addEventListener('focusin', () => track('form_start', location.pathname), { once: true });
+  });
 })();

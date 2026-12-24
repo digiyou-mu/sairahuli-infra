@@ -7,6 +7,9 @@ RewriteEngine On
 RewriteCond %{HTTPS} off
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# BEGIN admin redirects (managed by the dashboard)
+# END admin redirects
+
 # Renamed and retired pages (301 keeps their search ranking)
 RewriteRule ^services(\.html)?/?$ /constructions.html [R=301,L,NC]
 RewriteRule ^why-choose-us(\.html)?/?$ /about.html [R=301,L,NC]
@@ -29,9 +32,9 @@ RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
 
-# Block build sources, lead logs and scripts
-RedirectMatch 404 ^/(_src|_leads)(/|$)
-<FilesMatch "\.(ps1|md)$">
+# Block build sources, private data, server code and lead logs
+RedirectMatch 404 ^/(_src|_leads|_data|inc)(/|$)
+<FilesMatch "\.(ps1|md|sqlite|log|json)$">
   Require all denied
 </FilesMatch>
 

@@ -4,13 +4,49 @@
 <!-- nav: constructions -->
 <!-- og: assets/img/illustrative/villa-construction.jpg -->
   <main id="main">
-    <section class="phero phero--landing chero">
+    <section class="phero phero--landing chero chero--quote">
       <div class="phero__bg"><img src="assets/img/illustrative/villa-construction.jpg" alt=""></div>
       <div class="container phero__inner">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a>{{i:chev-r}}<span aria-current="page">Constructions</span></nav>
         <h1 class="h1" data-split>Construction company in Tirupati, <em>proven on our own sites.</em></h1>
         <p class="lead">Individual houses, G+1 duplex villas, clubhouses, swimming pools and full TUDA layout infrastructure, built by Sai Rahuli Infra at Orchids Emerald, Orchids Gardenia and Aero Breeze.</p>
-        <div class="btn-row"><a href="#enquire" class="btn btn--primary">Plan your construction <span class="btn__icon">{{i:arrow}}</span></a><a href="#completed" class="btn btn--line">See completed work</a></div>
+        <div class="btn-row"><a href="#quote" class="btn btn--primary chero__jump">Get a free quote <span class="btn__icon">{{i:arrow}}</span></a><a href="#completed" class="btn btn--line">See completed work</a></div>
+        <div class="qcard" id="quote">
+          <form class="form qform" action="send-enquiry.php" method="post" data-enquiry data-project="Construction" novalidate>
+            <div class="qform__head">
+              <p class="form__title">Get a free construction quote</p>
+              <p class="qform__sub">Share a few details and our engineer will call you back.</p>
+            </div>
+            <input type="hidden" name="project" value="Construction">
+            <input type="hidden" name="form" value="construction-quote">
+            <div class="form__row">
+              <div class="field"><input id="q-name" name="name" type="text" autocomplete="name" placeholder=" " required><label for="q-name">Full name</label></div>
+              <div class="field"><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder=" " required><label for="q-phone">Mobile number</label></div>
+            </div>
+            <div class="field"><input id="q-email" name="email" type="email" autocomplete="email" placeholder=" "><label for="q-email">Email address (optional)</label></div>
+            <div class="field"><input id="q-location" name="location" type="text" autocomplete="address-level2" placeholder=" " maxlength="120" required><label for="q-location">Project location (area, city)</label></div>
+            <div class="field">
+              <select id="q-ctype" name="ctype" required>
+                <option value="">Select type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Villa</option>
+                <option>Renovation</option>
+                <option>Other</option>
+              </select>
+              <label for="q-ctype">Type of construction</label>
+            </div>
+            <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <button class="btn btn--primary" type="submit">Get a free quote <span class="btn__icon">{{i:arrow}}</span></button>
+            <p class="form__note">No obligation. We call within one working day and never share your details.</p>
+            <div class="form__success" role="status">
+              {{i:check-c}}
+              <h3>Thank you. We'll be in touch.</h3>
+              <p>Our team will call you shortly about your construction plan.</p>
+              <a href="#" data-wa class="btn btn--line btn--sm btn--wa">{{i:wa}} Open WhatsApp</a>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 

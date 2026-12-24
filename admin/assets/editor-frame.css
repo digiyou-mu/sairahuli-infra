@@ -1,0 +1,18 @@
+/* Shown only inside the admin's visual editor */
+html { scroll-behavior: auto !important; }
+[data-cms] { cursor: text; transition: outline-color .15s, background-color .15s; outline: 1px dashed transparent; outline-offset: 3px; border-radius: 2px; }
+[data-cms]:hover { outline-color: rgba(13, 125, 192, .7); background-color: rgba(13, 125, 192, .06); }
+[data-cms].cms-sel { outline: 2px solid #0d7dc0 !important; background-color: rgba(13, 125, 192, .08); }
+[data-cms].cms-changed { outline-color: #16a34a; }
+[data-cms-type="img"] { cursor: pointer; }
+[data-cms-type="img"]:hover, [data-cms-type="img"].cms-sel { outline-offset: -3px; filter: brightness(.92); }
+[contenteditable] { caret-color: #0d7dc0; }
+[contenteditable]:focus { outline: 2px solid #0d7dc0 !important; }
+/* Everything visible while editing (no scroll animations, tabs open) */
+html [role="tabpanel"][hidden] { display: block !important; border-top: 2px dashed #8cc9f0; padding-top: 12px; }
+[data-cms-sec] { position: relative; }
+[data-cms-sec].cms-sec-hidden { opacity: .35; filter: grayscale(1); }
+[data-cms-sec].cms-sec-hidden::before { content: "Hidden from visitors"; position: absolute; top: 12px; left: 12px; z-index: 50; background: #b42318; color: #fff; font: 600 13px/1 system-ui, sans-serif; padding: 7px 10px; border-radius: 6px; }
+[data-cms-sec].cms-sec-flash { animation: cms-flash 1.2s ease; }
+@keyframes cms-flash { 0%, 60% { box-shadow: inset 0 0 0 4px #0d7dc0; } 100% { box-shadow: none; } }
+.hero__slide:first-child { opacity: 1; }

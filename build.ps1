@@ -7,6 +7,7 @@
 #   <!-- bodyclass: ... -->    classes on <body> (add "has-dark-hero" for pages that open on a dark image)
 #   <!-- nav: ... -->          header item to mark as current (projects, constructions, about, gallery, contact)
 #   <!-- og: ... -->           optional share image path
+#   <!-- robots: noindex -->   keep the page out of search results and the sitemap
 #
 # Shortcodes expanded everywhere:
 #   {{i:name}}                       inline SVG icon from _src\icons.ps1
@@ -49,7 +50,7 @@ $urls = @()
 Get-ChildItem "$root\_src\pages\*.html" | ForEach-Object {
   $src = Read-Text $_.FullName
   $meta = @{}
-  foreach ($k in 'title', 'description', 'bodyclass', 'nav', 'og') {
+  foreach ($k in 'title', 'description', 'bodyclass', 'nav', 'og', 'robots') {
     $m = [regex]::Match($src, "<!--\s*$k\s*:\s*(.*?)\s*-->")
     $meta[$k] = if ($m.Success) { $m.Groups[1].Value } else { '' }
     $src = [regex]::Replace($src, "<!--\s*$k\s*:.*?-->\r?\n?", '')
@@ -83,8 +84,9 @@ Get-ChildItem "$root\_src\pages\*.html" | ForEach-Object {
   }
   # 404 can be served from any depth, so anchor its relative URLs to the site root
   if ($name -eq '404.html') { $page = $page.Replace('<head>', "<head>`n  <base href=""/"">").Replace('<meta name="description"', '<meta name="robots" content="noindex"><meta name="description"') }
+  if ($meta.robots) { $page = $page.Replace('<meta name="description"', "<meta name=""robots"" content=""$($meta.robots)"">`n  <meta name=""description""") }
   [IO.File]::WriteAllText("$root\$name", $page, $utf8)
-  if ($name -ne '404.html') { $urls += $site + $path }
+  if ($name -ne '404.html' -and $meta.robots -notmatch 'noindex') { $urls += $site + $path }
   Write-Host "built $name"
 }
 

@@ -1,3 +1,4 @@
 _leads/*.csv
+_data/
 Thumbs.db
 .DS_Store

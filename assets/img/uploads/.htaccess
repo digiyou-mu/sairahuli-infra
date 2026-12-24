@@ -1,0 +1,7 @@
+# Uploaded images only: never run scripts from this folder
+<FilesMatch "\.(php|phtml|php\d|phar|pl|py|cgi|sh|html?|svg)$">
+  Require all denied
+</FilesMatch>
+Options -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phar
+RemoveType .php .phtml

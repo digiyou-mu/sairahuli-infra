@@ -1076,3 +1076,47 @@ body:has(#enquire) .ftr__cta { display: none; }
 .regband p { color: var(--muted); font-size: 15px; margin-top: 4px; }
 .regband .frame__tag { left: 26px; top: 26px; }
 @media (min-width: 900px) { .regband { grid-template-columns: 220px 1fr auto; padding: 14px 24px 14px 14px; gap: 28px; } .regband img { aspect-ratio: 4 / 3; } }
+
+/* v7: Thank You page */
+.ty { background: var(--ink-1); color: #fff; text-align: center; padding: clamp(150px, 18vw, 200px) var(--gutter) clamp(70px, 9vw, 110px); }
+.ty__inner { display: grid; justify-items: center; gap: 14px; max-width: 760px; }
+.ty__icon { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: rgba(140, 201, 240, .12); color: var(--sky); margin-bottom: 6px; animation: ty-pop .7s var(--ease-lux) both; }
+.ty__icon svg { width: 40px; height: 40px; }
+.ty .eyebrow { color: var(--sky); letter-spacing: .16em; text-transform: uppercase; font-size: 12px; }
+.ty .lead { color: rgba(255, 255, 255, .74); max-width: 58ch; }
+.ty__cta { justify-content: center; margin-top: 10px; }
+.ty .btn--line { --bg: transparent; --fg: #fff; --bd: rgba(255, 255, 255, .4); }
+.ty .btn--line:hover { --bd: #fff; }
+.ty__explore { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.ty__explore .btn-row { justify-content: center; }
+@keyframes ty-pop { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ty__icon { animation: none; } }
+
+/* Sections hidden from the admin dashboard */
+main > [hidden] { display: none !important; }
+
+/* ==========================================================================
+   v8 — Constructions hero quote form
+   ========================================================================== */
+.chero--quote .phero__inner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: end; column-gap: clamp(32px, 5vw, 72px); }
+.qcard { margin-top: 28px; width: 100%; max-width: 520px; scroll-margin-top: 90px; }
+.qform { background: #fff; color: var(--ink); border-radius: calc(var(--r-lg) - 4px); padding: clamp(20px, 2.4vw, 30px); gap: 10px; box-shadow: 0 30px 70px -30px rgba(5, 11, 28, .7); }
+.qform__head { margin-bottom: 4px; }
+.qform .form__title { font-size: clamp(19px, 1.6vw, 22px); font-weight: 600; letter-spacing: -.01em; line-height: 1.25; margin: 0; }
+.qform__sub { color: var(--muted); font-size: 14.5px; margin-top: 4px; line-height: 1.45; }
+.qform .field input, .qform .field select { height: 52px; }
+.qform .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23596377' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
+.qform .btn { margin-top: 4px; min-height: 54px; font-size: 16px; }
+.qform .form__note { font-size: 13px; text-align: center; }
+@media (min-width: 1000px) {
+  .chero--quote { min-height: min(92vh, 860px); }
+  .chero--quote .phero__inner { grid-template-columns: minmax(0, 1fr) minmax(380px, 440px); padding-top: 128px; }
+  .chero--quote .phero__inner > :not(.qcard) { grid-column: 1; }
+  .chero--quote .qcard { grid-column: 2; grid-row: 1 / span 4; align-self: end; margin-top: 0; }
+  .chero--quote .h1 { font-size: clamp(40px, 4.6vw, 70px); }
+  .chero__jump { display: none; }
+}
+@media (max-width: 999px) {
+  .chero--quote { align-items: stretch; min-height: 0; }
+  .chero--quote .phero__inner { padding-bottom: 28px; }
+}

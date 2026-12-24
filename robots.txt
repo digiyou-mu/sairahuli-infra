@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /_src/
 Disallow: /_leads/
+Disallow: /admin/
+Disallow: /api/
+Disallow: /thank-you.html
 
 Sitemap: https://sairahuliinfrapvtltd.com/sitemap.xml
