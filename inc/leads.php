@@ -11,7 +11,7 @@ require_once __DIR__ . '/xlsx.php';
 
 const LEAD_STATUSES = ['New', 'Contacted', 'Site visit booked', 'Visited', 'Negotiation', 'Booked', 'Closed', 'Not interested'];
 const LEAD_COLUMNS = ['ID', 'Date & time', 'Name', 'Mobile', 'Email', 'Interested in', 'Construction type', 'Project location', 'Message', 'Status', 'Notes', 'Lead source', 'UTM source', 'UTM medium', 'Campaign', 'Keyword / term', 'Ad content', 'Ad click ID', 'Landing page', 'Form page', 'Referrer'];
-const CONSTRUCTION_TYPES = ['Residential', 'Commercial', 'Villa', 'Renovation', 'Other'];
+const CONSTRUCTION_TYPES = ['Residential', 'Commercial', 'Villa', 'Layout development', 'Renovation', 'Other'];
 
 function save_lead(array $l): int {
     $now = date('Y-m-d H:i:s');
