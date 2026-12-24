@@ -1120,3 +1120,8 @@ main > [hidden] { display: none !important; }
   .chero--quote { align-items: stretch; min-height: 0; }
   .chero--quote .phero__inner { padding-bottom: 28px; }
 }
+
+/* v9 — form fields keep dark text even inside dark sections (home hero quick bar) */
+.field input, .field select, .field textarea { color: var(--ink); -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+.field select option, .field select optgroup { color: var(--ink); background-color: #fff; }
+.field select:invalid { color: var(--muted); -webkit-text-fill-color: var(--muted); }
